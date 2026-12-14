@@ -1,193 +1,320 @@
-let w;
-let x, y;
-let speedMultiplier = 0.5;  // how fast the circle moves
-let originalX, originalY;
-let gusts = [];
-let font = 'Barriecito, cursive'; // loaded by index.html
-let placeName = 'Local Weather';
-let weatherStatus = 'Finding your location...';
+// Floyd 2024–2026 applicant map: choose a year, click a dot, hover over the bars.
+// Needs china_map.png and FinalSheet_2024.csv (plus 2025 / 2026 CSVs) next to this file.
 
-// ---- helpers that plain p5.js does not have ----
-function rgb(r, g, b) { return color(r, g, b); }
-function nfd(n, places) { return Number(n).toFixed(places); }
+let mapImage;
+let tables = {};
+let availableYears = [];
+let activeYear = '2024';
 
-// live weather from Open-Meteo (free, no key)
-function requestWeather(lat, lon) {
-  const weather = { ready: false };
-  const url = 'https://api.open-meteo.com/v1/forecast' +
-    `?latitude=${lat.toFixed(2)}&longitude=${lon.toFixed(2)}` +
-    '&current=temperature_2m,wind_speed_10m,wind_direction_10m' +
-    '&hourly=wind_gusts_10m&forecast_hours=24&temperature_unit=fahrenheit&wind_speed_unit=mph';
-  const update = () => fetch(url)
-    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(data => {
-      weather.getTemperature = () => data.current.temperature_2m;
-      weather.getWindSpeed = () => data.current.wind_speed_10m;
-      weather.getWindDirection = () => data.current.wind_direction_10m;
-      weather.getWindGust = () => data.hourly.wind_gusts_10m;
-      weather.ready = true;
-    })
-    .catch(() => { weatherStatus = 'Could not load the weather. Please try again later.'; });
-  update();
-  weather.timer = setInterval(update, 15 * 60 * 1000);
-  return weather;
-}
+let dots = [];
+let panel, controls, hoveredBar = null;
+let view = { x: 0, y: 0, s: 1 };
 
-function hoursMinutesSeconds() {
-  return new Date().toTimeString().slice(0, 8);
+const MIN_GROUP_SIZE = 3; // Pool regions smaller than this to protect privacy
+
+// Province value in the CSV -> [x, y] in the map image's own pixels
+const SPOTS = {
+  'Beijing': [1250, 543], 'Shanghai': [1441, 862], 'Tianjin City': [1286, 568],
+  'Jiangsu Province': [1363, 829], 'Zhejiang Province': [1399, 902],
+  'Shandong Province': [1283, 667], 'Hunan Province': [1158, 1000],
+  'Chongqing City': [951, 939], 'Guangdong Province': [1191, 1195],
+  'Taiwan Province': [1420, 1140], 'Liaoning Province': [1456, 452],
+  'Guizhou Province': [947, 1053], 'Sichuan Province': [849, 897],
+  'Gansu Province': [876, 695], 'Anhui Province': [1299, 852],
+  'Shaanxi Province': [1039, 763], 'hubei province': [1214, 915],
+  'Guangxi Zhuang Autonomous Region': [1011, 1189]
+};
+
+// Pooled spot placed cleanly in the bottom-left / open ocean area of the map
+const POOLED_SPOT = [520, 1180];
+
+// [chart title, CSV column]
+const QUESTIONS = [
+  ['How they heard about Floyd', 'Q5_How did you learn about Floyd?'],
+  ['Age', 'age'],
+  ['Gender', 'Q2_What is your gender?'],
+  ['Philosophy books or theories mentioned', 'Previous Knowledge of Philosophy(number of books/theories mentioned)'],
+  ['Philosophical interests', 'Q9_Interests:'],
+  ['What makes them happy', 'Happiness categories'],
+  ['What makes them feel confused', 'Trouble categories'],
+  ['Expectations for the camp', 'expectation categorization'],
+  ['Times at Floyd camp before', 'Q13_Have you ever participated in Floyd summer camp?']
+];
+
+function preload() {
+  mapImage = loadImage('china_map.png');
+  // Load each year's CSV; update filenames if yours differ
+  const files = {
+    '2024': 'FinalSheet4.csv',
+    '2025': 'FinalSheet2025.csv',
+    '2026': 'FinalSheet2026.csv'
+  };
+
+  for (const [yr, file] of Object.entries(files)) {
+    loadTable(
+      file,
+      'csv',
+      'header',
+      (tbl) => {
+        tables[yr] = tbl;
+        if (!availableYears.includes(yr)) availableYears.push(yr);
+        availableYears.sort();
+      },
+      () => console.warn(`Optional file ${file} not found; skipping ${yr}.`)
+    );
+  }
 }
 
 function setup() {
-  createCanvas(375, 667);
-  originalX = x = width / 2;
-  originalY = y = height / 2;
-  // show Boston right away if location is unavailable or slow
-  const useBoston = () => {
-    if (w) return;
-    placeName = 'Boston Weather';
-    w = requestWeather(42.36, -71.06);
-  };
-  if (!navigator.geolocation) {
-    useBoston();
-    return;
+  createCanvas(windowWidth, windowHeight);
+
+  // Year selector bar (top-left)
+  controls = createDiv('');
+  controls.style('position', 'fixed');
+  controls.style('top', '14px');
+  controls.style('left', '16px');
+  controls.style('display', 'flex');
+  controls.style('gap', '6px');
+  controls.style('z-index', '10');
+  controls.style('font-family', 'Inter, system-ui, sans-serif');
+
+  // Side detail panel
+  panel = createDiv('');
+  panel.style('position', 'fixed');
+  panel.style('top', '0');
+  panel.style('right', '0');
+  panel.style('width', 'min(420px, 100%)');
+  panel.style('height', '100%');
+  panel.style('overflow-y', 'auto');
+  panel.style('box-sizing', 'border-box');
+  panel.style('padding', '24px');
+  panel.style('background', '#fafaf8');
+  panel.style('color', '#1a1a1a');
+  panel.style('border-left', '1px solid #e2e0d8');
+  panel.style('box-shadow', '-4px 0 20px rgba(0,0,0,0.06)');
+  panel.style('font-family', 'Inter, system-ui, sans-serif');
+  panel.style('z-index', '20');
+  panel.hide();
+
+  if (!availableYears.includes(activeYear) && availableYears.length > 0) {
+    activeYear = availableYears[availableYears.length - 1];
   }
-  weatherStatus = 'Requesting location permission...';
-  const fallback = setTimeout(useBoston, 6000);
-  navigator.geolocation.getCurrentPosition(
-    position => {
-      clearTimeout(fallback);
-      if (w) clearInterval(w.timer);
-      placeName = 'Local Weather';
-      weatherStatus = 'Loading local weather...';
-      w = requestWeather(position.coords.latitude, position.coords.longitude);
-    },
-    () => { clearTimeout(fallback); useBoston(); }
-  );
+  renderYearButtons();
+  buildDotsForYear(activeYear);
 }
 
-function draw() {
-  if (w && w.ready) {
-    drawWeather();
-  } else {
-    background('#283A5B');
-    noStroke();
-    fill(255);
-    textAlign(CENTER, CENTER);
-    textSize(18);
-    text(weatherStatus, 20, height / 2 - 50, width - 40, 100);
+function renderYearButtons() {
+  controls.html('');
+  const yearsToShow = availableYears.length ? availableYears : ['2024', '2025', '2026'];
+  for (const yr of yearsToShow) {
+    const hasData = Boolean(tables[yr]);
+    const isActive = yr === activeYear;
+    const btn = createButton(yr);
+    btn.parent(controls);
+    btn.style('padding', '6px 12px');
+    btn.style('font-size', '13px');
+    btn.style('font-weight', isActive ? '600' : '400');
+    btn.style('border-radius', '999px');
+    btn.style('border', isActive ? '1px solid #01576e' : '1px solid #d4d2ca');
+    btn.style('background', isActive ? '#01576e' : '#ffffff');
+    btn.style('color', isActive ? '#ffffff' : (hasData ? '#1a1a1a' : '#999999'));
+    btn.style('cursor', hasData ? 'pointer' : 'not-allowed');
+    if (hasData) {
+      btn.mousePressed(() => {
+        activeYear = yr;
+        panel.hide();
+        renderYearButtons();
+        buildDotsForYear(yr);
+      });
+    }
   }
 }
 
-// background, sun/moon and text colors by hour of day
-function skyColors(hour) {
-  if (hour >= 5 && hour < 7) return ['#FFD1A1', rgb(255, 238, 153), rgb(80, 63, 74)];
-  if (hour >= 7 && hour < 10) return ['#FFECB3', rgb(255, 245, 114), rgb(32, 57, 76)];
-  if (hour >= 10 && hour < 15) return ['#B3E5FC', rgb(255, 224, 22), rgb(0, 45, 71)];
-  if (hour >= 15 && hour < 18) return ['#9FD3FF', rgb(255, 159, 71), rgb(0, 109, 94)];
-  if (hour >= 18 && hour < 20) return ['#FFB48F', rgb(255, 98, 0), rgb(73, 0, 0)];
-  return ['#283A5B', rgb(255, 244, 191), rgb(255, 247, 223)];
-}
+function buildDotsForYear(yr) {
+  dots = [];
+  const tbl = tables[yr];
+  if (!tbl) return;
 
-function drawWeather() {
-  const [bgColor, sunColor, tColor] = skyColors(new Date().getHours());
-  const speed = w.getWindSpeed();
-  const temp = w.getTemperature();
-  const direction = w.getWindDirection();
-  gusts = w.getWindGust('hours');
-  const gustVal = round(gusts[0]);
-  const level = speed <= 10 ? 0 : speed <= 15 ? 1 : speed <= 20 ? 2 : speed <= 25 ? 3 : 4;
-  const circleSize = 12 + 3 * level;
-  const legend = [rgb(122, 207, 255), rgb(230, 190, 255), rgb(173, 245, 190),
-                  rgb(253, 253, 150), rgb(255, 182, 193)];
-  const circleColor = legend[level];
+  const allRows = tbl.getRows();
+  const matchedIndices = new Set();
+  const pooledRows = [];
 
-  background(bgColor);
-  textAlign(CENTER, CENTER);
+  for (const name in SPOTS) {
+    const matching = [];
+    allRows.forEach((r, idx) => {
+      const prov = (r.getString('Province') || '').trim().toLowerCase();
+      if (prov === name.toLowerCase()) {
+        matching.push(r);
+        matchedIndices.add(idx);
+      }
+    });
 
-  // wind speed legend
-  stroke(0, 101, 194);
-  strokeWeight(4);
-  [55, 79, 100, 119, 135].forEach((ly, i) => {
-    fill(legend[4 - i]);
-    circle(20, ly, 24 - 3 * i);
-  });
-
-  noStroke();
-  fill(tColor);
-  textFont(font);
-  textSize(20);
-  text('Wind Speed', 70, 15);
-  textSize(15);
-  text('(hourly mph)', 70, 33);
-  textSize(18);
-  text('<10', 70, 135);
-  text('10-15', 70, 118);
-  text('16-20', 70, 99);
-  text('21-25', 70, 78);
-  text('>25', 70, 55);
-  textSize(30);
-  text(placeName, 200, 75);
-  text(round(temp) + '°F', 200, 130);
-
-  strokeWeight(2);
-  fill(sunColor);
-  circle(width / 2, height / 2, 350);
-
-  // bubble gun, turned to the wind direction
-  push();
-  translate(width / 2, height / 2);
-  rotate(radians(direction - 90));
-  stroke(0, 45, 94);
-  fill(0, 226, 151);
-  rect(-10, -20, 70, 30);   // body
-  fill(255, 120, 150);
-  rect(-5, 10, 25, 50);     // handle
-  fill(255, 142, 76);
-  rect(55, -10, 23, 15);    // barrel
-  fill(255, 200, 0);
-  arc(18, 10, 30, 30, 0, HALF_PI); // trigger
-  fill(255, 187, 0);
-  stroke(0, 101, 194);
-  [52, 40, 28, 16].forEach(by => circle(6, by, 10)); // bubble container
-  pop();
-
-  // the bubble drifts with the wind
-  const angle = radians(direction - 90);
-  x += cos(angle) * speed * speedMultiplier;
-  y += sin(angle) * speed * speedMultiplier;
-  const fromCenter = dist(x, y, width / 2, height / 2);
-
-  fill(circleColor);
-  stroke(0, 101, 194);
-  circle(x, y, circleSize);
-  // one small bubble per mph of gust, in rings of ten
-  if (fromCenter > 60) {
-    for (let i = 0; i < gustVal; i++) {
-      const ring = floor(i / 10);
-      const r = circleSize + 1 + ring * 10;
-      circle(x + cos(i * TWO_PI / 10) * r, y + sin(i * TWO_PI / 10) * r, circleSize * 0.2);
+    if (matching.length >= MIN_GROUP_SIZE) {
+      dots.push({
+        name,
+        rows: matching,
+        x: SPOTS[name][0],
+        y: SPOTS[name][1],
+        r: 9 + 2.6 * Math.sqrt(matching.length),
+        isPooled: false
+      });
+    } else if (matching.length > 0) {
+      pooledRows.push(...matching);
     }
   }
 
-  // gust icon, top right
-  stroke(tColor);
-  for (let i = 0; i < 10; i++) {
-    circle(320 + cos(i * TWO_PI / 10) * 13, 60 + sin(i * TWO_PI / 10) * 13, circleSize * 0.2);
+  // Include any rows whose province wasn't in SPOTS into the pooled group
+  allRows.forEach((r, idx) => {
+    if (!matchedIndices.has(idx)) pooledRows.push(r);
+  });
+
+  if (pooledRows.length > 0) {
+    dots.push({
+      name: 'Other Regions (pooled)',
+      rows: pooledRows,
+      x: POOLED_SPOT[0],
+      y: POOLED_SPOT[1],
+      r: 9 + 2.6 * Math.sqrt(pooledRows.length),
+      isPooled: true
+    });
   }
+}
+
+function draw() {
+  background(255);
+  const tbl = tables[activeYear];
+
+  // Fit the whole map in the window, below the header
+  view.s = min(width / mapImage.width, (height - 74) / mapImage.height);
+  view.x = (width - mapImage.width * view.s) / 2;
+  view.y = 74;
+
   noStroke();
-  fill(tColor);
-  textSize(18);
-  text('Strength of', 320, 10);
-  text('Wind Gust!', 320, 30);
+  fill('#1a1a1a');
+  textFont('Georgia, serif');
+  textAlign(CENTER, TOP);
+  textSize(min(22, width / 34));
+  text(`Floyd ${activeYear} Philosophy Summer Camp Applicants`, width / 2, 14);
 
-  if (fromCenter >= 175) {
-    x = originalX;
-    y = originalY;
+  textFont('Inter, system-ui, sans-serif');
+  fill('#555555');
+  textSize(13);
+  const totalCount = tbl ? tbl.getRowCount() : 0;
+  text(`${totalCount} applicants · Click a dot to inspect`, width / 2, 46);
+
+  image(mapImage, view.x, view.y, mapImage.width * view.s, mapImage.height * view.s);
+
+  const hit = dotAt(mouseX, mouseY);
+  for (const d of dots) {
+    const cx = view.x + d.x * view.s;
+    const cy = view.y + d.y * view.s;
+    const diam = max(11, d.r * 2 * view.s);
+
+    stroke(255);
+    strokeWeight(2);
+    if (d === hit) {
+      fill('#f5d418');
+    } else if (d.isPooled) {
+      fill('#4a7c89');
+    } else {
+      fill('#01576e');
+    }
+    circle(cx, cy, diam);
+
+    if (d.isPooled) {
+      noStroke();
+      fill('#4a7c89');
+      textSize(11);
+      textAlign(CENTER, TOP);
+      text('Pooled', cx, cy + diam / 2 + 4);
+    }
+  }
+  cursor(hit ? HAND : ARROW);
+
+  if (hit) {
+    const label = `${hit.name}: ${hit.rows.length}`;
+    textFont('Inter, system-ui, sans-serif');
+    textSize(13);
+    textAlign(LEFT, CENTER);
+    noStroke();
+    fill('#1a1a1a');
+    rect(mouseX + 12, mouseY - 26, textWidth(label) + 16, 24, 6);
+    fill(255);
+    text(label, mouseX + 20, mouseY - 14);
+  }
+}
+
+function dotAt(mx, my) {
+  if (panel.elt.style.display !== 'none' && mx > width - panel.elt.offsetWidth) return null;
+  return dots.find(d =>
+    dist(mx, my, view.x + d.x * view.s, view.y + d.y * view.s) <= max(9, d.r * view.s));
+}
+
+function mousePressed() {
+  if (panel.elt.style.display !== 'none' && mouseX > width - panel.elt.offsetWidth) return;
+  const d = dotAt(mouseX, mouseY);
+  if (d) showRegion(d);
+  else panel.hide();
+}
+
+function showRegion(d) {
+  const tbl = tables[activeYear];
+  const total = tbl.getRowCount();
+  const cols = tbl.columns || [];
+
+  let html = `
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+      <div>
+        <span style="font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:#666;">${activeYear} Cohort</span>
+        <h2 style="margin:2px 0 4px;font-family:Georgia,serif;font-size:20px;font-weight:normal;">${d.name}</h2>
+        <p style="margin:0;font-size:13px;color:#555;">${d.rows.length} of ${total} applicants (${Math.round(100 * d.rows.length / total)}%)</p>
+      </div>
+      <button id="close" style="background:none;border:1px solid #ccc;border-radius:6px;padding:4px 10px;cursor:pointer;font-size:12px;">Close</button>
+    </div>
+    <hr style="border:0;border-top:1px solid #e2e0d8;margin:16px 0;">
+  `;
+
+  for (const [title, column] of QUESTIONS) {
+    if (cols.length && !cols.includes(column)) continue; // Skip if a year's CSV doesn't include this question
+
+    const counts = {};
+    for (const row of d.rows) {
+      let value = (row.getString(column) || '').trim() || 'No answer';
+      if (value === 'Socializaion') value = 'Socializing';
+      counts[value] = (counts[value] || 0) + 1;
+    }
+
+    const numeric = column === 'age' || column.startsWith('Previous');
+    const entries = Object.entries(counts).sort((a, b) =>
+      numeric ? Number(a[0]) - Number(b[0]) : b[1] - a[1]);
+
+    html += `<h3 style="margin:20px 0 8px;font-size:13px;font-weight:600;color:#222;">${title}</h3>`;
+    for (const [value, n] of entries) {
+      const pct = Math.round((100 * n) / d.rows.length);
+      html += `
+        <div class="bar-row" title="${value}: ${n} applicants (${pct}%)" style="margin-bottom:8px;padding:4px 6px;border-radius:6px;transition:background 0.15s;">
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:3px;">
+            <span>${value}</span>
+            <span style="color:#555;"><b>${n}</b> (${pct}%)</span>
+          </div>
+          <div style="height:7px;background:#e6e4dc;border-radius:4px;overflow:hidden;">
+            <div style="height:100%;background:#01576e;width:${pct}%;border-radius:4px;"></div>
+          </div>
+        </div>`;
+    }
   }
 
-  textSize(25);
-  text('Wind Speed: ' + nfd(speed, 1) + ' mph', width / 2, 530);
-  text('Wind Gust: ' + gustVal + ' mph', width / 2, 560);
-  text('Wind Direction: ' + round(direction) + '°', width / 2, 590);
-  text('Time: ' + hoursMinutesSeconds(), width / 2, 640);
+  panel.html(html);
+  panel.show();
+  panel.elt.scrollTop = 0;
+
+  document.getElementById('close').onclick = () => panel.hide();
+  panel.elt.querySelectorAll('.bar-row').forEach(el => {
+    el.onmouseenter = () => (el.style.background = '#f0efe9');
+    el.onmouseleave = () => (el.style.background = 'transparent');
+  });
+}
+
+function windowResized() {
+  resizeCanvas(windowWidth, windowHeight);
 }
