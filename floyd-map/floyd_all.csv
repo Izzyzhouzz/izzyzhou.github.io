@@ -1,0 +1,237 @@
+year,province,gender,age,source,visits,happy,confused,expect,interest,books,bigq
+2024,Zhejiang Province,male,13,Friends,none,self growth and exploration,Identity Formation and Self Awareness,connections and discussions,Metaphysics,0,
+2024,Beijing,female,14,Teacher,none,self care,Identity Formation and Self Awareness,Learning philosophical ideas,Free Will and Determinism,0,
+2024,Jiangsu Province,female,16,Social Media,none,self care,Identity Formation and Self Awareness,Learning philosophical ideas,Metaphysics,0,
+2024,Beijing,male,14,Social Media,none,connection/company,Socializing,Camp experience,Analytic Philosophy of Language,0,
+2024,Beijing,female,15,Teacher,none,connection/company,Uncertain Future Path,Camp experience,"Existentialism, Absurdism, Nihilism",1,
+2024,Beijing,male,14,Teacher,none,connection/company,Uncertain Future Path,connections and discussions,Analytic Philosophy of Language,0,
+2024,Beijing,male,14,Teacher,none,connection/company,Socializing,Learning philosophical ideas,Ethics and Morality,0,
+2024,Jiangsu Province,male,14,Friends,none,self growth and exploration,Uncertain Future Path,Learning philosophical ideas,"Existentialism, Absurdism, Nihilism",1,
+2024,Beijing,male,14,Teacher,none,self care,Identity Formation and Self Awareness,Learning philosophical ideas,Metaphysics,0,
+2024,Beijing,female,14,Teacher,none,connection/company,Unresolved Learning Obstacles,Learning philosophical ideas,Metaphysics,2,
+2024,Hunan Province,male,17,Friends,none,self growth and exploration,Identity Formation and Self Awareness,connections and discussions,"Modernism, Rationalism, Post Modernism",2,
+2024,Hunan Province,female,15,Friends,none,self growth and exploration,Uncertain Future Path,connections and discussions,Free Will and Determinism,0,
+2024,Beijing,male,15,Social Media,none,self care,Identity Formation and Self Awareness,connections and discussions,Metaphysics,0,
+2024,Beijing,male,15,Teacher,none,self care,Unresolved Learning Obstacles,connections and discussions,"Modernism, Rationalism, Post Modernism",0,
+2024,Beijing,female,14,Teacher,none,connection/company,Unresolved Learning Obstacles,Learning philosophical ideas,Metaphysics,5,
+2024,Beijing,female,15,Teacher,none,connection/company,Socializing,Learning philosophical ideas,Analytic Philosophy of Language,0,
+2024,Hunan Province,female,13,Teacher,none,self growth and exploration,Identity Formation and Self Awareness,Learning philosophical ideas,Metaphysics,1,
+2024,Zhejiang Province,female,15,Friends,none,self care,Unresolved Learning Obstacles,Learning philosophical ideas,Free Will and Determinism,1,
+2024,Beijing,female,13,Teacher,none,external recognitions,Socializing,connections and discussions,Ethics and Morality,1,
+2024,Beijing,male,13,Teacher,none,altruism,Unresolved Learning Obstacles,Learning philosophical ideas,"Existentialism, Absurdism, Nihilism",0,
+2024,Beijing,male,14,Teacher,Twice,self growth and exploration,Uncertain Future Path,Learning philosophical ideas,Free Will and Determinism,0,
+2024,Beijing,male,16,Teacher,none,connection/company,Socializing,Learning philosophical ideas,Free Will and Determinism,1,
+2024,Beijing,female,15,Teacher,none,self care,Socializing,connections and discussions,"Modernism, Rationalism, Post Modernism",1,
+2024,Beijing,female,13,Teacher,none,altruism,Identity Formation and Self Awareness,Learning philosophical ideas,Metaphysics,1,
+2024,Hunan Province,female,16,Teacher,none,self care,Uncertain Future Path,connections and discussions,"Modernism, Rationalism, Post Modernism",3,
+2024,Shanghai,female,13,Friends,none,connection/company,Identity Formation and Self Awareness,Learning philosophical ideas,"Existentialism, Absurdism, Nihilism",0,
+2024,Beijing,male,17,Teacher,none,connection/company,Unresolved Learning Obstacles,connections and discussions,Metaphysics,0,
+2024,Zhejiang Province,female,15,Social Media,none,connection/company,Physical Conditions,Exploration and self-improvements,"Modernism, Rationalism, Post Modernism",0,
+2024,Other regions,male,16,Social Media,none,connection/company,Socializing,Learning philosophical ideas,Free Will and Determinism,0,
+2024,Hunan Province,female,15,Friends,none,self care,Identity Formation and Self Awareness,connections and discussions,"Modernism, Rationalism, Post Modernism",0,
+2024,Beijing,female,14,Teacher,none,self care,Unresolved Learning Obstacles,connections and discussions,Analytic Philosophy of Language,0,
+2024,Shanghai,female,15,Social Media,none,self care,Unresolved Learning Obstacles,Learning philosophical ideas,Ethics and Morality,3,
+2024,Jiangsu Province,male,13,Social Media,none,connection/company,Unresolved Learning Obstacles,Learning philosophical ideas,"Modernism, Rationalism, Post Modernism",0,
+2024,Other regions,female,16,Friends,none,self care,Unresolved Learning Obstacles,Camp experience,"Modernism, Rationalism, Post Modernism",0,
+2024,Shanghai,female,16,Friends,Once,connection/company,Identity Formation and Self Awareness,Learning philosophical ideas,Free Will and Determinism,0,
+2024,Shanghai,male,14,Friends,none,connection/company,Identity Formation and Self Awareness,Learning philosophical ideas,"Modernism, Rationalism, Post Modernism",0,
+2024,Jiangsu Province,male,15,Social Media,Once,connection/company,Uncertain Future Path,Learning philosophical ideas,Free Will and Determinism,0,
+2024,Beijing,male,16,Social Media,none,external recognitions,Identity Formation and Self Awareness,connections and discussions,"Modernism, Rationalism, Post Modernism",3,
+2024,Other regions,female,16,Friends,none,self growth and exploration,Family,Learning philosophical ideas,Ethics and Morality,1,
+2024,Other regions,female,16,Friends,none,connection/company,Uncertain Future Path,Exploration and self-improvements,Metaphysics,1,
+2024,Other regions,male,15,Friends,none,self growth and exploration,Identity Formation and Self Awareness,Camp experience,Metaphysics,0,
+2024,Beijing,female,15,Teacher,none,self care,Socializing,connections and discussions,"Existentialism, Absurdism, Nihilism",0,
+2024,Beijing,male,14,Teacher,none,connection/company,Unresolved Learning Obstacles,Learning philosophical ideas,Analytic Philosophy of Language,0,
+2024,Beijing,female,14,Parents,none,self growth and exploration,Uncertain Future Path,connections and discussions,"Modernism, Rationalism, Post Modernism",0,
+2024,Jiangsu Province,male,16,Teacher,none,self care,Unresolved Learning Obstacles,connections and discussions,Metaphysics,4,
+2024,Jiangsu Province,male,15,Teacher,none,self care,Identity Formation and Self Awareness,connections and discussions,Metaphysics,1,
+2024,Beijing,female,14,Teacher,none,connection/company,Socializing,Camp experience,"Existentialism, Absurdism, Nihilism",0,
+2024,Beijing,male,14,Teacher,none,connection/company,Identity Formation and Self Awareness,Learning philosophical ideas,"Modernism, Rationalism, Post Modernism",0,
+2024,Hunan Province,male,17,Teacher,none,self growth and exploration,Identity Formation and Self Awareness,Camp experience,Metaphysics,2,
+2024,Other regions,male,14,Friends,none,self growth and exploration,Socializing,connections and discussions,Metaphysics,0,
+2024,Zhejiang Province,male,14,Parents,none,connection/company,Identity Formation and Self Awareness,Exploration and self-improvements,"Existentialism, Absurdism, Nihilism",0,
+2024,Other regions,male,16,Social Media,none,connection/company,Identity Formation and Self Awareness,Exploration and self-improvements,Free Will and Determinism,2,
+2024,Other regions,female,15,Teacher,none,self growth and exploration,Unresolved Learning Obstacles,Learning philosophical ideas,Analytic Philosophy of Language,0,
+2024,Beijing,female,14,Teacher,Once,connection/company,Family,Learning philosophical ideas,Free Will and Determinism,4,
+2024,Beijing,male,13,Teacher,none,connection/company,Socializing,Learning philosophical ideas,Metaphysics,2,
+2024,Shanghai,male,15,Parents,Once,external recognitions,Identity Formation and Self Awareness,connections and discussions,Free Will and Determinism,0,
+2024,Shanghai,female,14,Friends,none,connection/company,Uncertain Future Path,connections and discussions,"Existentialism, Absurdism, Nihilism",1,
+2024,Shanghai,male,14,Teacher,none,self care,Identity Formation and Self Awareness,connections and discussions,"Existentialism, Absurdism, Nihilism",3,
+2024,Shanghai,male,16,Friends,none,self growth and exploration,Identity Formation and Self Awareness,Learning philosophical ideas,Metaphysics,1,
+2024,Other regions,male,16,Friends,none,self growth and exploration,Identity Formation and Self Awareness,Learning philosophical ideas,Free Will and Determinism,6,
+2024,Shanghai,female,16,Friends,none,connection/company,Uncertain Future Path,connections and discussions,"Modernism, Rationalism, Post Modernism",1,
+2024,Shanghai,female,14,Teacher,none,self care,Unresolved Learning Obstacles,connections and discussions,Free Will and Determinism,2,
+2024,Other regions,female,14,Teacher,none,self growth and exploration,Identity Formation and Self Awareness,Learning philosophical ideas,"Existentialism, Absurdism, Nihilism",1,
+2024,Shanghai,female,16,Friends,none,self growth and exploration,Identity Formation and Self Awareness,Exploration and self-improvements,Free Will and Determinism,1,
+2024,Other regions,male,15,Parents,none,self care,Socializing,connections and discussions,"Existentialism, Absurdism, Nihilism",0,
+2024,Zhejiang Province,male,13,Teacher,Once,self care,Identity Formation and Self Awareness,connections and discussions,Metaphysics,3,
+2024,Jiangsu Province,male,16,Friends,none,connection/company,Identity Formation and Self Awareness,connections and discussions,Ethics and Morality,11,
+2024,Other regions,female,17,Teacher,none,self growth and exploration,Unresolved Learning Obstacles,Exploration and self-improvements,Metaphysics,0,
+2024,Zhejiang Province,female,14,Social Media,none,self care,Unresolved Learning Obstacles,connections and discussions,Metaphysics,0,
+2024,Jiangsu Province,male,15,Friends,none,connection/company,Identity Formation and Self Awareness,connections and discussions,Ethics and Morality,7,
+2024,Shanghai,male,16,Friends,none,self care,Socializing,connections and discussions,Free Will and Determinism,0,
+2024,Beijing,female,14,Teacher,none,connection/company,Identity Formation and Self Awareness,Learning philosophical ideas,Free Will and Determinism,0,
+2024,Beijing,male,14,Teacher,none,self growth and exploration,Identity Formation and Self Awareness,Learning philosophical ideas,Metaphysics,0,
+2024,Beijing,female,14,Teacher,none,connection/company,Socializing,Learning philosophical ideas,Ethics and Morality,0,
+2024,Beijing,male,15,Teacher,none,altruism,Uncertain Future Path,Exploration and self-improvements,Analytic Philosophy of Language,0,
+2024,Shanghai,female,15,Friends,Once,altruism,Identity Formation and Self Awareness,connections and discussions,Ethics and Morality,0,
+2024,Beijing,male,15,Teacher,none,connection/company,Uncertain Future Path,Camp experience,"Modernism, Rationalism, Post Modernism",1,
+2024,Zhejiang Province,male,15,Friends,none,self growth and exploration,Identity Formation and Self Awareness,connections and discussions,Free Will and Determinism,0,
+2024,Shanghai,female,14,Social Media,none,self growth and exploration,Unresolved Learning Obstacles,Learning philosophical ideas,Analytic Philosophy of Language,3,
+2024,Jiangsu Province,female,13,Friends,Twice,self care,Uncertain Future Path,connections and discussions,Metaphysics,0,
+2024,Other regions,female,15,Social Media,none,connection/company,Socializing,Exploration and self-improvements,Free Will and Determinism,4,
+2024,Jiangsu Province,male,15,Social Media,none,self care,Uncertain Future Path,Learning philosophical ideas,"Modernism, Rationalism, Post Modernism",3,
+2024,Other regions,male,16,Friends,none,self care,Uncertain Future Path,Learning philosophical ideas,"Existentialism, Absurdism, Nihilism",2,
+2024,Zhejiang Province,male,15,Social Media,none,connection/company,Uncertain Future Path,connections and discussions,Free Will and Determinism,0,
+2024,Other regions,male,15,Social Media,none,self growth and exploration,Identity Formation and Self Awareness,connections and discussions,"Existentialism, Absurdism, Nihilism",1,
+2024,Jiangsu Province,female,13,Friends,none,self care,Uncertain Future Path,Learning philosophical ideas,Free Will and Determinism,3,
+2024,Other regions,female,12,Teacher,none,self care,Identity Formation and Self Awareness,connections and discussions,Metaphysics,1,
+2024,Other regions,female,14,Teacher,none,self growth and exploration,Socializing,Learning philosophical ideas,Free Will and Determinism,9,
+2024,Shanghai,female,15,Social Media,none,self care,Unresolved Learning Obstacles,Learning philosophical ideas,Ethics and Morality,0,
+2024,Beijing,male,14,Teacher,Once,connection/company,Family,Exploration and self-improvements,"Modernism, Rationalism, Post Modernism",0,
+2024,Beijing,male,15,Friends,none,self care,Uncertain Future Path,connections and discussions,Analytic Philosophy of Language,0,
+2024,Beijing,male,16,Friends,none,connection/company,Identity Formation and Self Awareness,connections and discussions,Metaphysics,0,
+2024,Beijing,male,15,Social Media,none,self growth and exploration,Uncertain Future Path,Camp experience,Ethics and Morality,0,
+2024,Beijing,male,16,Teacher,none,connection/company,Family,Learning philosophical ideas,"Existentialism, Absurdism, Nihilism",2,
+2024,Beijing,female,14,Teacher,none,self growth and exploration,Identity Formation and Self Awareness,connections and discussions,Metaphysics,1,
+2024,Shanghai,female,13,Teacher,none,self care,Unresolved Learning Obstacles,connections and discussions,Free Will and Determinism,3,
+2024,Hunan Province,female,15,Friends,Once,self care,Identity Formation and Self Awareness,Learning philosophical ideas,"Modernism, Rationalism, Post Modernism",2,
+2024,Shanghai,male,14,Friends,none,connection/company,Uncertain Future Path,connections and discussions,Free Will and Determinism,0,
+2024,Shanghai,male,15,Social Media,none,self care,Identity Formation and Self Awareness,connections and discussions,Free Will and Determinism,0,
+2024,Other regions,female,15,Teacher,none,self growth and exploration,Unresolved Learning Obstacles,Learning philosophical ideas,"Existentialism, Absurdism, Nihilism",0,
+2024,Beijing,female,15,Teacher,none,connection/company,Family,Learning philosophical ideas,"Modernism, Rationalism, Post Modernism",0,
+2024,Shanghai,female,15,Social Media,none,self growth and exploration,Socializing,Learning philosophical ideas,Metaphysics,3,
+2024,Hunan Province,female,14,Social Media,none,self care,Identity Formation and Self Awareness,connections and discussions,"Existentialism, Absurdism, Nihilism",0,
+2024,Shanghai,female,15,Social Media,none,self growth and exploration,Unresolved Learning Obstacles,connections and discussions,Ethics and Morality,0,
+2024,Beijing,male,14,Teacher,none,self growth and exploration,Identity Formation and Self Awareness,Learning philosophical ideas,"Modernism, Rationalism, Post Modernism",0,
+2024,Hunan Province,female,15,Teacher,none,connection/company,Unresolved Learning Obstacles,connections and discussions,Free Will and Determinism,5,
+2024,Beijing,male,14,Teacher,Once,external recognitions,Family,connections and discussions,Analytic Philosophy of Language,0,
+2024,Other regions,male,15,Teacher,none,self growth and exploration,Uncertain Future Path,connections and discussions,Free Will and Determinism,0,
+2024,Other regions,male,14,Parents,none,self growth and exploration,Identity Formation and Self Awareness,Exploration and self-improvements,Free Will and Determinism,0,
+2024,Other regions,female,16,Friends,none,self growth and exploration,Identity Formation and Self Awareness,Exploration and self-improvements,Metaphysics,0,
+2025,Beijing,female,14,Teacher,none,,Unresolved Learning Obstacles,,,,Can I pick C?
+2025,Beijing,male,14,Teacher,none,,,,,,Can I pick C?
+2025,Shanghai,male,15,Friends,Once,No clear answer,Socializing,Camp experience,,,How do I know?
+2025,Beijing,male,14,Social Media,3 or more,self growth and exploration,,connections and discussions,,,Exists = reasonable?
+2025,Other regions,female,15,Teacher,Twice,self care,Identity Formation and Self Awareness,connections and discussions,,,Cat or Mona Lisa
+2025,Other regions,female,17,Friends,none,connection/company,"AI, Society and Big Questions",,,,Can I pick C?
+2025,Shanghai,male,13,Other,none,,,,,,Can I pick C?
+2025,Other regions,female,14,Other,Once,self growth and exploration,Socializing,connections and discussions,,,Exists = reasonable?
+2025,Shanghai,female,14,Friends,Once,self care,Identity Formation and Self Awareness,connections and discussions,,,Cat or Mona Lisa
+2025,Other regions,female,15,Other,none,,,,,,Cat or Mona Lisa
+2025,Other regions,female,15,Friends,none,self care,Identity Formation and Self Awareness,Learning philosophical ideas,,,Exists = reasonable?
+2025,Shanghai,female,16,Parents,none,,,,,,Exists = reasonable?
+2025,Other regions,female,15,Parents,none,connection/company,Unresolved Learning Obstacles,Learning philosophical ideas,,,Can I pick C?
+2025,Beijing,female,15,Teacher,none,connection/company,,,,,Why am I managed?
+2025,Other regions,male,15,Teacher,Twice,connection/company,,connections and discussions,,,Cat or Mona Lisa
+2025,Other regions,female,17,Teacher,none,self care,,connections and discussions,,,Why am I managed?
+2025,Other regions,female,15,Social Media,none,connection/company,Socializing,Learning philosophical ideas,,,Cat or Mona Lisa
+2025,Beijing,female,14,Social Media,none,,,,,,Can I pick C?
+2025,Shanghai,male,15,Teacher,Once,self care,Identity Formation and Self Awareness,No clear answer,,,Cat or Mona Lisa
+2025,Other regions,male,16,Teacher,none,,Unresolved Learning Obstacles,Exploration and self-improvements,,,Ordinary life
+2025,Beijing,female,16,Social Media,none,,,connections and discussions,,,Exists = reasonable?
+2025,Other regions,female,17,Friends,none,altruism,"AI, Society and Big Questions",,,,Can I pick C?
+2025,Other regions,male,17,Teacher,none,,Socializing,Camp experience,,,Can I pick C?
+2025,Beijing,female,15,Teacher,Once,,,Camp experience,,,Ordinary life
+2025,Shanghai,female,16,Friends,Once,self care,,connections and discussions,,,Exists = reasonable?
+2025,Beijing,female,15,Teacher,none,,Identity Formation and Self Awareness,,,,Exists = reasonable?
+2025,Other regions,female,15,Other,none,self growth and exploration,Identity Formation and Self Awareness,Learning philosophical ideas,,,Can I pick C?
+2025,Shanghai,female,14,Other,none,,Identity Formation and Self Awareness,connections and discussions,,,Ordinary life
+2025,Shanghai,female,15,Social Media,none,connection/company,No clear answer,,,,Exists = reasonable?
+2025,Beijing,male,14,Other,none,,,,,,Can I pick C?
+2025,Beijing,female,17,Teacher,Once,connection/company,,,,,Can I pick C?
+2025,Beijing,male,16,Teacher,Once,,,,,,Exists = reasonable?
+2025,Beijing,female,14,Social Media,none,,,connections and discussions,,,How do I know?
+2025,Beijing,female,14,Teacher,none,,Identity Formation and Self Awareness,Learning philosophical ideas,,,Cat or Mona Lisa
+2025,Beijing,female,13,Teacher,none,,,,,,Cat or Mona Lisa
+2025,Beijing,female,14,Friends,none,,,,,,Cat or Mona Lisa
+2025,Beijing,female,14,Teacher,none,,,,,,Can I pick C?
+2025,Beijing,female,14,Teacher,none,self care,,Learning philosophical ideas,,,How do I know?
+2025,Beijing,female,15,Teacher,none,,Unresolved Learning Obstacles,,,,Can I pick C?
+2025,Other regions,female,16,Social Media,none,self care,Uncertain Future Path,connections and discussions,,,Ordinary life
+2025,Beijing,female,15,Teacher,none,self care,Identity Formation and Self Awareness,connections and discussions,,,Ordinary life
+2025,Beijing,female,16,Teacher,Once,,Identity Formation and Self Awareness,,,,Ordinary life
+2025,Beijing,male,17,Teacher,none,,,,,,Cat or Mona Lisa
+2025,Beijing,female,14,Teacher,none,,,,,,Cat or Mona Lisa
+2025,Beijing,male,13,Parents,none,self growth and exploration,,,,,Can I pick C?
+2025,Beijing,female,14,Teacher,none,,,,,,Cat or Mona Lisa
+2025,Shanghai,female,17,Teacher,none,connection/company,No clear answer,connections and discussions,,,Exists = reasonable?
+2025,Beijing,female,14,Teacher,none,self care,Identity Formation and Self Awareness,,,,Cat or Mona Lisa
+2025,Other regions,female,16,Social Media,Once,connection/company,Socializing,Camp experience,,,How do I know?
+2026,Other regions,female,18,Teacher,none,,Unresolved Learning Obstacles,connections and discussions,,,
+2026,Other regions,female,15,Social Media,none,,Unresolved Learning Obstacles,connections and discussions,,,
+2026,Other regions,female,13,Teacher,none,,Family,connections and discussions,,,
+2026,Shanghai,male,14,Social Media,none,,"AI, Society and Big Questions",Learning philosophical ideas,,,
+2026,Beijing,male,14,Teacher,none,,"AI, Society and Big Questions",No clear answer,,,
+2026,Other regions,male,15,Social Media,none,,Unresolved Learning Obstacles,Learning philosophical ideas,,,
+2026,Jiangsu Province,male,15,Friends,none,,No clear answer,Learning philosophical ideas,,,
+2026,Other regions,male,15,Friends,none,,Socializing,Camp experience,,,
+2026,Jiangsu Province,female,14,Social Media,Once,,Socializing,Learning philosophical ideas,,,
+2026,Jiangsu Province,male,17,Friends,none,,Uncertain Future Path,Learning philosophical ideas,,,
+2026,Jiangsu Province,male,14,Teacher,none,,Identity Formation and Self Awareness,connections and discussions,,,
+2026,Other regions,male,18,Social Media,none,,Identity Formation and Self Awareness,Learning philosophical ideas,,,
+2026,Beijing,female,13,Teacher,none,,"AI, Society and Big Questions",Learning philosophical ideas,,,
+2026,Beijing,female,15,Teacher,none,,"AI, Society and Big Questions",Learning philosophical ideas,,,
+2026,Beijing,female,14,Teacher,none,,Unresolved Learning Obstacles,Camp experience,,,
+2026,Beijing,female,14,Teacher,none,,Unresolved Learning Obstacles,Learning philosophical ideas,,,
+2026,Beijing,male,15,Teacher,none,,Unresolved Learning Obstacles,Learning philosophical ideas,,,
+2026,Beijing,female,14,Teacher,none,,"AI, Society and Big Questions",connections and discussions,,,
+2026,Beijing,male,17,Teacher,none,,"AI, Society and Big Questions",Learning philosophical ideas,,,
+2026,Beijing,female,14,Friends,none,,"AI, Society and Big Questions",Learning philosophical ideas,,,
+2026,Other regions,female,14,Friends,none,,Unresolved Learning Obstacles,Learning philosophical ideas,,,
+2026,Shanghai,female,14,Social Media,none,,Identity Formation and Self Awareness,Camp experience,,,
+2026,Other regions,male,14,Teacher,Once,,Unresolved Learning Obstacles,Camp experience,,,
+2026,Beijing,female,14,Teacher,none,,Unresolved Learning Obstacles,connections and discussions,,,
+2026,Beijing,female,13,Teacher,none,,"AI, Society and Big Questions",Learning philosophical ideas,,,
+2026,Beijing,female,15,Teacher,none,,Socializing,Learning philosophical ideas,,,
+2026,Beijing,female,13,Teacher,none,,"AI, Society and Big Questions",Learning philosophical ideas,,,
+2026,Beijing,female,18,Teacher,none,,"AI, Society and Big Questions",Exploration and self-improvements,,,
+2026,Beijing,female,14,Teacher,none,,Unresolved Learning Obstacles,connections and discussions,,,
+2026,Shanghai,other,14,Friends,none,,Uncertain Future Path,Learning philosophical ideas,,,
+2026,Jiangsu Province,female,16,Teacher,none,,Unresolved Learning Obstacles,Exploration and self-improvements,,,
+2026,Jiangsu Province,male,13,Friends,none,,"AI, Society and Big Questions",Camp experience,,,
+2026,Shanghai,female,16,Friends,none,,"AI, Society and Big Questions",Learning philosophical ideas,,,
+2026,Hubei Province,female,16,Social Media,none,,Unresolved Learning Obstacles,connections and discussions,,,
+2026,Shanghai,female,14,Friends,none,,Unresolved Learning Obstacles,Learning philosophical ideas,,,
+2026,Shanghai,female,14,Teacher,none,,No clear answer,Exploration and self-improvements,,,
+2026,Jiangsu Province,female,15,Teacher,none,,Unresolved Learning Obstacles,Learning philosophical ideas,,,
+2026,Guangdong Province,female,13,Friends,none,,Identity Formation and Self Awareness,connections and discussions,,,
+2026,Other regions,female,15,Social Media,none,,"AI, Society and Big Questions",Learning philosophical ideas,,,
+2026,Other regions,male,15,Social Media,3 or more,,"AI, Society and Big Questions",Learning philosophical ideas,,,
+2026,Shanghai,male,14,Friends,none,,Identity Formation and Self Awareness,Learning philosophical ideas,,,
+2026,Other regions,male,16,Friends,none,,"AI, Society and Big Questions",connections and discussions,,,
+2026,Shanghai,male,17,Social Media,none,,"AI, Society and Big Questions",Learning philosophical ideas,,,
+2026,Beijing,female,14,Teacher,none,,"AI, Society and Big Questions",connections and discussions,,,
+2026,Beijing,female,13,Teacher,none,,No clear answer,Learning philosophical ideas,,,
+2026,Guangdong Province,male,15,Social Media,none,,Unresolved Learning Obstacles,Learning philosophical ideas,,,
+2026,Shanghai,female,15,Social Media,Once,,Unresolved Learning Obstacles,Learning philosophical ideas,,,
+2026,Other regions,female,14,Social Media,none,,Socializing,Exploration and self-improvements,,,
+2026,Jiangsu Province,female,13,Social Media,none,,Uncertain Future Path,Camp experience,,,
+2026,Guangdong Province,male,15,Friends,none,,Identity Formation and Self Awareness,No clear answer,,,
+2026,Hubei Province,female,16,Social Media,none,,"AI, Society and Big Questions",Learning philosophical ideas,,,
+2026,Other regions,female,17,Teacher,none,,"AI, Society and Big Questions",Learning philosophical ideas,,,
+2026,Other regions,female,17,Friends,none,,Identity Formation and Self Awareness,Learning philosophical ideas,,,
+2026,Jiangsu Province,male,15,Social Media,none,,Family,Learning philosophical ideas,,,
+2026,Jiangsu Province,female,16,Friends,none,,"AI, Society and Big Questions",connections and discussions,,,
+2026,Jiangsu Province,male,14,Social Media,none,,Unresolved Learning Obstacles,Learning philosophical ideas,,,
+2026,Guangdong Province,female,16,Friends,none,,Identity Formation and Self Awareness,Learning philosophical ideas,,,
+2026,Other regions,male,16,Friends,none,,Uncertain Future Path,connections and discussions,,,
+2026,Shanghai,female,16,Friends,none,,"AI, Society and Big Questions",No clear answer,,,
+2026,Jiangsu Province,female,14,Friends,none,,Socializing,connections and discussions,,,
+2026,Other regions,female,17,Other,none,,"AI, Society and Big Questions",Learning philosophical ideas,,,
+2026,Guangdong Province,female,14,Social Media,none,,Family,Learning philosophical ideas,,,
+2026,Hubei Province,female,16,Friends,Once,,"AI, Society and Big Questions",Exploration and self-improvements,,,
+2026,Hubei Province,male,16,Teacher,none,,Unresolved Learning Obstacles,Camp experience,,,
+2026,Shanghai,male,15,Teacher,none,,Unresolved Learning Obstacles,Exploration and self-improvements,,,
+2026,Beijing,male,15,Social Media,none,,"AI, Society and Big Questions",Learning philosophical ideas,,,
+2026,Hubei Province,female,16,Friends,none,,Unresolved Learning Obstacles,Exploration and self-improvements,,,
+2026,Shanghai,male,15,Other,none,,"AI, Society and Big Questions",connections and discussions,,,
+2026,Guangdong Province,female,15,Teacher,none,,"AI, Society and Big Questions",Camp experience,,,
+2026,Jiangsu Province,female,17,Social Media,none,,Unresolved Learning Obstacles,Learning philosophical ideas,,,
+2026,Guangdong Province,female,13,Social Media,none,,Socializing,Learning philosophical ideas,,,
+2026,Jiangsu Province,male,17,Friends,none,,Uncertain Future Path,Exploration and self-improvements,,,
+2026,Jiangsu Province,female,15,Social Media,Twice,,Unresolved Learning Obstacles,Learning philosophical ideas,,,
+2026,Beijing,female,14,Friends,none,,Unresolved Learning Obstacles,Learning philosophical ideas,,,
+2026,Shanghai,female,17,Teacher,none,,"AI, Society and Big Questions",Exploration and self-improvements,,,
+2026,Shanghai,female,15,Other,none,,"AI, Society and Big Questions",Camp experience,,,
+2026,Beijing,male,14,Teacher,none,,Unresolved Learning Obstacles,connections and discussions,,,
